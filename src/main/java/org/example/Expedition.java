@@ -7,10 +7,42 @@ public class Expedition {
     private Colis colis ;
     private List<Trancon> tranconList=new ArrayList<>();
 
+    private TarifStrategy tarifStrategy;
+
     public Expedition() {
     }
 
     public void setColis(Colis colis) {
         this.colis = colis;
     }
+
+    public void addTrancon(Trancon trancon){
+
+
+        if (tranconList.size()==0){
+            tranconList.add(trancon);
+        }else {
+            Trancon lasttrancon=tranconList.getLast();
+           if((lasttrancon.getSite_arrivee()).equals(trancon.getSite_depart())){
+               tranconList.add(trancon);
+           }else{
+               throw new RuntimeException("trancon invalide  car l'arrivé du dernier trancon est differnt de depart du trancon actuelle ");
+           }
+        }
+    }
+
+    public double estimerCout() {
+        double cout = 0;
+
+        for (Trancon trancon : tranconList) {
+            cout += trancon.tarifStrategy.calculertarif(
+                    colis.getPoids(),
+                    trancon.getDistance()
+            );
+        }
+
+        return cout;
+    }
+
+
 }

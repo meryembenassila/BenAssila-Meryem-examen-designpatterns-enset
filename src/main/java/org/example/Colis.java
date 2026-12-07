@@ -14,4 +14,8 @@ public class Colis {
         }
 
     }
+
+    public double getPoids() {
+        return poids;
+    }
 }

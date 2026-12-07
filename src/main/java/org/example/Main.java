@@ -4,14 +4,33 @@ package org.example;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+
+        Site site = new Site();
+        site.setNom("Casa");
+        site.setTypeSite(TypeSite.Depot);
+
+        Site site2 = new Site();
+        site.setNom("Casa");
+        site.setTypeSite(TypeSite.CentreTri);
+
+        Site site3 = new Site();
+        site.setNom("Casa");
+        site.setTypeSite(TypeSite.Relais);
+
+        Trancon trancon = new Trancon(site,site2,12);
+        trancon.setTarifStrategy(new TarifStandard());
+        Trancon trancon2 = new Trancon(site2,site3,10);
+        trancon.setTarifStrategy(new TarifOption());
+
+        Colis colis = new Colis("1",12);
+
+        Expedition expedition = new Expedition();
+        expedition.setColis(colis);
+        expedition.addTrancon(trancon);
+        expedition.addTrancon(trancon2);
+        System.out.println("cout "+ expedition.estimerCout());
+
+
     }
 }
