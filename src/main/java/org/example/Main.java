@@ -1,6 +1,13 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.EnableAspectJAutoProxy;
+
+@ComponentScan(basePackages = "org.example")
+@EnableAspectJAutoProxy(proxyTargetClass = true)//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
@@ -37,6 +44,15 @@ public class Main {
 
         trancon2.setTarifStrategy(adapterCalculateur);
         System.out.println("cout "+ expedition.estimerCout());
+
+
+
+        ApplicationContext context =
+                new AnnotationConfigApplicationContext(Main.class);
+
+
+        TarifStrategy strategy = context.getBean(TarifStrategy.class);
+        strategy.calculertarif(10,40);
 
 
     }

@@ -22,7 +22,7 @@ public class Expedition {
         if (tranconList.size()==0){
             tranconList.add(trancon);
         }else {
-            Trancon lasttrancon=tranconList.getLast();
+            Trancon lasttrancon = tranconList.get(tranconList.size() - 1);
            if((lasttrancon.getSite_arrivee()).equals(trancon.getSite_depart())){
                tranconList.add(trancon);
            }else{
