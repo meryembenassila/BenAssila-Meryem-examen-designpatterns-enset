@@ -32,5 +32,12 @@ public class Main {
         System.out.println("cout "+ expedition.estimerCout());
 
 
+        AdapterCalculateur adapterCalculateur =new AdapterCalculateur();
+        adapterCalculateur.setAncienCalculateur(new AncienCalculateurConcret());
+
+        trancon2.setTarifStrategy(adapterCalculateur);
+        System.out.println("cout "+ expedition.estimerCout());
+
+
     }
 }
