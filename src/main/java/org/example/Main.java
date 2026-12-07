@@ -1,6 +1,7 @@
 package org.example;
 
 
+import org.springframework.boot.autoconfigure.web.WebProperties;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.ComponentScan;
@@ -57,6 +58,7 @@ public class Main {
 
 
 // Design Pattern Etat
+
       /*  expedition.expedier();
         System.out.println("Etat : " + expedition.getEtat());
 
@@ -89,6 +91,27 @@ public class Main {
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
+
+
+//Decorateur Design Pattern
+
+
+        Trancon trancon1 = new Trancon(site,site2,12);
+       TarifStrategy tarifStrategy = new TarifStandard();
+
+        tarifStrategy = new OptionManutention(tarifStrategy);
+        tarifStrategy = new OptionSuivi(tarifStrategy);
+        trancon1.setTarifStrategy(tarifStrategy);
+
+        Expedition expedition1 =new Expedition();
+        expedition1.addTrancon(trancon1);
+        Colis colis1 = new Colis("1",12);
+        expedition1.setColis(colis1);
+
+        System.out.println("cout "+ expedition1.estimerCout());
+
+
+
 
 
     }
