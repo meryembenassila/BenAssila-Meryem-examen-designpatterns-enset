@@ -1,8 +1,10 @@
 package org.example;
 
+import org.springframework.stereotype.Component;
+
 import java.util.ArrayList;
 import java.util.List;
-
+@Component
 public class Expedition {
     private Colis colis ;
     private List<Trancon> tranconList=new ArrayList<>();
@@ -45,6 +47,7 @@ public class Expedition {
     }
 
     private EtatExpedition etat = new Preparation();
+
     public void setEtat(EtatExpedition etat) {
         this.etat = etat;
     }
@@ -53,10 +56,15 @@ public class Expedition {
         return colis != null && !tranconList.isEmpty();
     }
 
+
+
+    @SecuredByAspect(roles={"AGENT"})
     public void expedier() {
         etat.expedier(this);
     }
 
+
+    @SecuredByAspect(roles={"AGENT"})
     public void confirmerLivraison() {
         etat.confirmerLivraison(this);
     }

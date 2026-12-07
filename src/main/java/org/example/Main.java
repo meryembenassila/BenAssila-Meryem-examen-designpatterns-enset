@@ -31,21 +31,21 @@ public class Main {
         trancon.setTarifStrategy(new TarifOption());
 
         Colis colis = new Colis("1",12);
-
+//Strategy
         Expedition expedition = new Expedition();
         expedition.setColis(colis);
         expedition.addTrancon(trancon);
         //expedition.addTrancon(trancon2);
         System.out.println("cout "+ expedition.estimerCout());
 
-
+//Adaptateur
         AdapterCalculateur adapterCalculateur =new AdapterCalculateur();
         adapterCalculateur.setAncienCalculateur(new AncienCalculateurConcret());
 
         trancon2.setTarifStrategy(adapterCalculateur);
         System.out.println("cout "+ expedition.estimerCout());
 
-
+//Log Aspect
 
         ApplicationContext context =
                 new AnnotationConfigApplicationContext(Main.class);
@@ -56,8 +56,8 @@ public class Main {
 
 
 
-
-        expedition.expedier();
+// Design Pattern Etat
+      /*  expedition.expedier();
         System.out.println("Etat : " + expedition.getEtat());
 
 
@@ -69,6 +69,25 @@ public class Main {
             expedition.addTrancon(trancon);
         } catch (RuntimeException e) {
             System.out.println("Erreur : " + e.getMessage());
+        }*/
+
+
+        // security aspect
+        try {
+            System.out.println("Securité entré");
+            SecurityContext.authenticate("root", "1234", new String[]{"AGENT"});
+            Expedition expedetion1  = context.getBean(Expedition.class);
+
+            expedetion1.setColis(colis);
+            expedetion1.addTrancon(trancon);
+
+            expedetion1.expedier();
+            System.out.println("Etat : " + expedition.getEtat());
+
+            expedetion1.confirmerLivraison();
+            System.out.println("Etat : " + expedition.getEtat());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
         }
 
 
