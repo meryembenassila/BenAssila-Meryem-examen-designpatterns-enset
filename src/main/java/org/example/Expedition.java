@@ -44,5 +44,26 @@ public class Expedition {
         return cout;
     }
 
+    private EtatExpedition etat = new Preparation();
+    public void setEtat(EtatExpedition etat) {
+        this.etat = etat;
+    }
+
+    public boolean isItineraireValide() {
+        return colis != null && !tranconList.isEmpty();
+    }
+
+    public void expedier() {
+        etat.expedier(this);
+    }
+
+    public void confirmerLivraison() {
+        etat.confirmerLivraison(this);
+    }
+
+    public String getEtat() {
+        return etat.getClass().getSimpleName();
+    }
+
 
 }

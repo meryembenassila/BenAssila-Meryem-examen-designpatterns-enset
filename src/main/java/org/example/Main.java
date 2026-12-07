@@ -35,7 +35,7 @@ public class Main {
         Expedition expedition = new Expedition();
         expedition.setColis(colis);
         expedition.addTrancon(trancon);
-        expedition.addTrancon(trancon2);
+        //expedition.addTrancon(trancon2);
         System.out.println("cout "+ expedition.estimerCout());
 
 
@@ -53,6 +53,23 @@ public class Main {
 
         TarifStrategy strategy = context.getBean(TarifStrategy.class);
         strategy.calculertarif(10,40);
+
+
+
+
+        expedition.expedier();
+        System.out.println("Etat : " + expedition.getEtat());
+
+
+        expedition.confirmerLivraison();
+        System.out.println("Etat : " + expedition.getEtat());
+
+
+        try {
+            expedition.addTrancon(trancon);
+        } catch (RuntimeException e) {
+            System.out.println("Erreur : " + e.getMessage());
+        }
 
 
     }
